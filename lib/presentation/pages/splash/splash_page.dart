@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/constant/app_icons.dart';
 import '../../routes/route_path.dart';
 
 // TODO 로그인 bloc
@@ -25,8 +26,8 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       // TODO 하드코드 된 값 변경할 것
-      body: Center(child: SvgPicture.asset('assets/svg/main_logo.svg')),
-      backgroundColor: Color(0xFF5F0080),
+      body: Center(child: SvgPicture.asset(AppIcons.mainLogo)),
+      backgroundColor: Theme.of(context).colorScheme.primary,
     );
   }
 }
