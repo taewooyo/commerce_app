@@ -27,7 +27,6 @@ class HomeAppBar extends StatelessWidget {
             ),
             title: AnimatedContainer(
               decoration: BoxDecoration(
-                color: state.theme.containerColor,
                 borderRadius: BorderRadius.all(Radius.circular(CustomAppBarTheme.tabBarRadius)),
               ),
               child: SizedBox(
