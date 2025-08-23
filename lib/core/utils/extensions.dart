@@ -1,5 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../theme/custom/custom_font_weight.dart';
+import '../theme/custom/custom_theme.dart';
 import 'constant.dart';
 
 extension StatusX on Status {
@@ -29,5 +32,30 @@ extension IntEx on int {
 
   String toReview() {
     return this > 9999 ? '9999+' : toString();
+  }
+}
+
+extension TextStyleX on TextStyle {
+  TextStyle? titleCopywith() {
+    return copyWith(color: CustomTheme.colorScheme.contentPrimary).regular;
+  }
+
+  TextStyle? discountRateCopywith() {
+    return copyWith(color: CustomTheme.colorScheme.secondary).regular;
+  }
+
+  TextStyle? priceCopywith() {
+    return copyWith(color: CustomTheme.colorScheme.contentPrimary).regular;
+  }
+
+  TextStyle? originalPriceCopywith() {
+    return copyWith(
+      color: CustomTheme.colorScheme.contentPrimary,
+      decoration: TextDecoration.lineThrough,
+    ).regular;
+  }
+
+  TextStyle? reviewCountCopywith() {
+    return copyWith(color: CustomTheme.colorScheme.contentTertiary).regular;
   }
 }

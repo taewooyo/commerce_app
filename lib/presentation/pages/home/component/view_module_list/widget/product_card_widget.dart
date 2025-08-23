@@ -11,11 +11,21 @@ import 'add_cart_button.dart';
 class ProductCardWidget extends StatelessWidget {
   final ProductInfo productInfo;
   final double imageAspect;
+  final TextStyle? titleStyle;
+  final TextStyle? priceStyle;
+  final TextStyle? originalPriceStyle;
+  final TextStyle? reviewStyle;
+  final bool needShowReviewCount;
 
   const ProductCardWidget({
     Key? key,
     required this.productInfo,
     required this.imageAspect,
+    this.titleStyle,
+    this.priceStyle,
+    this.originalPriceStyle,
+    this.reviewStyle,
+    required this.needShowReviewCount,
   }) : super(key: key);
 
   @override
@@ -33,33 +43,50 @@ class ProductCardWidget extends StatelessWidget {
           ],
         ),
         SizedBox(height: 9),
-        Text(productInfo.title, overflow: TextOverflow.ellipsis, maxLines: 2),
+        Text(
+          productInfo.title,
+          style: titleStyle?.titleCopywith(),
+          overflow: TextOverflow.ellipsis,
+          maxLines: 2,
+        ),
         SizedBox(height: 1),
         Row(
           children: [
-            Text('${productInfo.discrountRate}%'),
+            Text(
+              '${productInfo.discrountRate}%',
+              style: priceStyle?.discountRateCopywith(),
+            ),
             SizedBox(width: 4),
-            Text(productInfo.price.toWon()),
+            Text(productInfo.price.toWon(), style: priceStyle?.priceCopywith()),
           ],
         ),
         SizedBox(height: 2),
-        Text(productInfo.originalPrice.toWon()),
-        SizedBox(height: 8),
-        Row(
-          children: [
-            SvgPicture.asset(
-              AppIcons.chat,
-              width: 13,
-              height: 13,
-              colorFilter: ColorFilter.mode(
-                Theme.of(context).colorScheme.contentTertiary,
-                BlendMode.srcIn,
-              ),
-            ),
-            SizedBox(width: 4),
-            Text('후기 ${productInfo.reviewCount.toReview()}'),
-          ],
+        Text(
+          productInfo.originalPrice.toWon(),
+          style: originalPriceStyle?.originalPriceCopywith(),
         ),
+        if (needShowReviewCount)
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: Row(
+              children: [
+                SvgPicture.asset(
+                  AppIcons.chat,
+                  width: 13,
+                  height: 13,
+                  colorFilter: ColorFilter.mode(
+                    Theme.of(context).colorScheme.contentTertiary,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                SizedBox(width: 4),
+                Text(
+                  '후기 ${productInfo.reviewCount.toReview()}',
+                  style: reviewStyle?.reviewCountCopywith(),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
