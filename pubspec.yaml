@@ -19,6 +19,7 @@ dependencies:
   json_annotation: ^4.9.0
   freezed: ^3.0.0-0.0.dev
   get_it: ^8.2.0
+  logger: ^2.6.1
 
 
 dev_dependencies:

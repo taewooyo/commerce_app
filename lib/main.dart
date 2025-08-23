@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/theme_data.dart';
-import 'data/data_source/mock/display/display_mock_api.dart';
-import 'data/repository/display.repository_impl.dart';
 import 'domain/usecase/display/display.usecase.dart';
 import 'domain/usecase/display/menu/get_menus.usecase.dart';
 import 'presentation/main/cubit/mall_type_cubit.dart';
