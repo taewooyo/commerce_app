@@ -7,11 +7,11 @@ part of 'menu.model.dart';
 // **************************************************************************
 
 _$_Menu _$$_MenuFromJson(Map<String, dynamic> json) => _$_Menu(
-  tabId: json['tabId'] as int,
-  title: json['title'] as String,
-);
+      tabId: (json['tabId'] as num).toInt(),
+      title: json['title'] as String,
+    );
 
 Map<String, dynamic> _$$_MenuToJson(_$_Menu instance) => <String, dynamic>{
-  'tabId': instance.tabId,
-  'title': instance.title,
-};
+      'tabId': instance.tabId,
+      'title': instance.title,
+    };
