@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../domain/model/display/menu/menu.model.dart';
-import '../../../../../domain/usecase/display/display.usecase.dart';
 import '../../../../../service_locator.dart';
 import '../../../../main/cubit/mall_type_cubit.dart';
 import '../../bloc/view_module_bloc/view_module_bloc.dart';
@@ -21,7 +20,7 @@ class GlobalNavBarView extends StatelessWidget {
         children: List.generate(menus.length, (index) {
           return BlocProvider(
             create: (_) =>
-                ViewModuleBloc(locator<DisplayUseCase>())
+                locator<ViewModuleBloc>()
                   ..add(ViewModuleInitialized(tabId: menus[index].tabId)),
             child: const ViewModuleList(),
           );
