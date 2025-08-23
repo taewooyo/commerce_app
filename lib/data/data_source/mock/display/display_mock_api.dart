@@ -1,21 +1,30 @@
 import 'dart:convert';
-import 'dart:io';
 
 import '../../../dto/common/response_wrapper/response_wrapper.dart';
-import '../../../dto/display/menu/menu.dto.dart';
-import '../../../dto/display/view_module/view_module.dto.dart';
+
+import '../../../dto/display/display.dto.dart';
 import '../../remote/display.api.dart';
 import 'display_mock_data.dart';
 
 class DisplayMockApi implements DisplayApi {
   @override
   Future<ResponseWrapper<List<MenuDto>>> getMenusByMallType(String mallType) {
-    return Future(
-      () => ResponseWrapper(
+    //error_test
+    // return Future(
+    //   () => ResponseWrapper(
+    //     status: 'FAIL',
+    //     code: 'GNB-0000',
+    //     message: '일시적인 오류가 발생했습니다.\n 잠시 후에 다시 시도해주세요.',
+    //   ),
+    // );
+
+    return Future.delayed(
+      const Duration(milliseconds: 400),
+          () => ResponseWrapper(
         status: 'SUCCESS',
         code: '0000',
         message: '',
-        data: _menuParser(
+        data: menuParser(
           mallType == 'market'
               ? DisplayMockData.menusByMarket
               : DisplayMockData.menusByBeauty,
@@ -24,21 +33,14 @@ class DisplayMockApi implements DisplayApi {
     );
   }
 
-  List<MenuDto> _menuParser(String source) {
-    List<MenuDto> menus = [];
-    final List json = jsonDecode(source);
-    menus = json.map((e) => MenuDto.fromJson(e)).toList();
-    return menus;
-  }
-
   @override
   Future<ResponseWrapper<List<ViewModuleDto>>> getViewModulesByTabId(
-    int tabId,
-    int page,
-  ) {
-
-    if(page == 4) {
-      return Future(
+      int tabId,
+      int page,
+      ) {
+    if (page == 4) {
+      return Future.delayed(
+        Duration(milliseconds: 800),
             () => ResponseWrapper(
           status: 'SUCCESS',
           code: '0000',
@@ -47,35 +49,34 @@ class DisplayMockApi implements DisplayApi {
         ),
       );
     }
-    late String source;
-    final endOfTabId = tabId % 10;
-    switch (endOfTabId) {
-      case 1:
-        source = DisplayMockData.viewModulesByTabIdCaseOne;
-      case 2:
-        source = DisplayMockData.viewModulesByTabIdCaseTwo;
-      case 3:
-        source = DisplayMockData.viewModulesByTabIdCaseThree;
-      case 4:
-        source = DisplayMockData.viewModulesByTabIdCaseFour;
-      case 5:
-        source = DisplayMockData.viewModulesByTabIdCaseFive;
-    }
 
-    return Future(
-      () => ResponseWrapper(
+    String source = DisplayMockData.getViewModules();
+
+    return Future.delayed(
+      Duration(milliseconds: 800),
+          () => ResponseWrapper(
         status: 'SUCCESS',
         code: '0000',
         message: '',
-        data: _viewModuleParser(source),
+        data: viewModuleParser(source),
       ),
     );
   }
 
-  List<ViewModuleDto> _viewModuleParser(String source) {
+  // parsers
+  List<MenuDto> menuParser(String source) {
+    List<MenuDto> menus = [];
+    final List json = jsonDecode(source);
+    menus = json.map((e) => MenuDto.fromJson(e)).toList();
+
+    return menus;
+  }
+
+  List<ViewModuleDto> viewModuleParser(String source) {
     List<ViewModuleDto> viewModules = [];
     final List json = jsonDecode(source);
     viewModules = json.map((e) => ViewModuleDto.fromJson(e)).toList();
+
     return viewModules;
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../../core/utils/extensions.dart';
 import '../../../../../../domain/model/display/display.module.dart';
+import '../carousel.view_module.dart';
 import '../view_module_A.dart';
 import '../view_module_B.dart';
 import '../view_module_C.dart';
@@ -10,15 +11,22 @@ import '../view_module_E.dart';
 import '../view_module_NONE.dart';
 import 'view_module_widget.dart';
 
-enum Modules { viewModuleA, viewModuleB, viewModuleC, viewModuleD, viewModuleE }
+enum Modules {
+  viewModuleA,
+  viewModuleB,
+  viewModuleC,
+  viewModuleD,
+  viewModuleE,
+  carouselViewModule,
+}
 
 class ViewModuleFactory {
-  Widget textToWidget(ViewModule viewModule ) {
+  Widget textToWidget(ViewModule viewModule) {
     final String type = viewModule.type.toSnakeCase();
-    for(final module in Modules.values) {
+    for (final module in Modules.values) {
       final String name = module.name.toSnakeCase();
-      if(name.contains(type)) {
-        return module.toWidget() as Widget;
+      if (name.contains(type)) {
+        return module.toWidget(viewModule) as Widget;
       }
     }
     return const ViewModuleNone();
@@ -26,7 +34,7 @@ class ViewModuleFactory {
 }
 
 extension ModuleX on Modules {
-  ViewModuleWidget toWidget() {
+  ViewModuleWidget toWidget(ViewModule info) {
     switch (this) {
       case Modules.viewModuleA:
         return const ViewModuleA();
@@ -38,6 +46,8 @@ extension ModuleX on Modules {
         return const ViewModuleD();
       case Modules.viewModuleE:
         return const ViewModuleE();
+      case Modules.carouselViewModule:
+        return CarouseViewModule(info: info);
     }
   }
 }
