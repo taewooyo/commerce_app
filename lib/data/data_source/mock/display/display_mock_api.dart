@@ -12,6 +12,7 @@ class DisplayMockApi implements DisplayApi {
     return Future(
       () => ResponseWrapper(
         status: 'SUCCESS',
+        code: '0000',
         message: '',
         data: _menuParser(
           mallType == 'market'
