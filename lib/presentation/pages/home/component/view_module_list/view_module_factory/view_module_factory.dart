@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../../../core/utils/extensions.dart';
 import '../../../../../../domain/model/display/display.module.dart';
+import '../banner.view_module.dart';
 import '../carousel.view_module.dart';
+import '../scroll.view_module.dart';
 import '../view_module_A.dart';
 import '../view_module_B.dart';
 import '../view_module_C.dart';
@@ -18,6 +20,8 @@ enum Modules {
   viewModuleD,
   viewModuleE,
   carouselViewModule,
+  bannerViewModule,
+  scrollViewModule,
 }
 
 class ViewModuleFactory {
@@ -48,6 +52,10 @@ extension ModuleX on Modules {
         return const ViewModuleE();
       case Modules.carouselViewModule:
         return CarouseViewModule(info: info);
+      case Modules.bannerViewModule:
+        return BannerViewModule(info: info);
+      case Modules.scrollViewModule:
+        return ScrollViewModule(info: info);
     }
   }
 }
