@@ -53,7 +53,7 @@ class Footer extends StatelessWidget {
                 Row(
                   children: [
                     _GreyInfo(
-                      '주식회사 패캠마켓',
+                      '주식회사 남태우',
                     ),
                     Container(
                       height: 10,
@@ -62,7 +62,7 @@ class Footer extends StatelessWidget {
                       ),
                     ),
                     _GreyInfo(
-                      '대표자 : 김플러터',
+                      '대표자 : 남태우',
                     ),
                   ],
                 ),
@@ -70,7 +70,7 @@ class Footer extends StatelessWidget {
                   height: 4,
                 ),
                 _GreyInfo(
-                  '개인정보보호책임자 : 박타트',
+                  '개인정보보호책임자 : 남태우',
                 ),
                 SizedBox(
                   height: 4,
@@ -78,7 +78,7 @@ class Footer extends StatelessWidget {
                 Row(
                   children: [
                     _GreyInfo(
-                      '사업자등록번호 : 111-22-3333',
+                      '사업자등록번호 : xxx-xx-xxxx',
                     ),
                     SizedBox(
                       width: 4,
@@ -90,7 +90,7 @@ class Footer extends StatelessWidget {
                   height: 4,
                 ),
                 _GreyInfo(
-                  '통신판매업 : 제 2023-서울강남-12345 호',
+                  '통신판매업 : 제 2023-0000-00000 호',
                 ),
                 SizedBox(
                   height: 4,
@@ -112,7 +112,7 @@ class Footer extends StatelessWidget {
                 ),
                 Row(children: [
                   _GreyInfo('제휴문의 : '),
-                  _HighlightInfo('facammarket@facammarket.com'),
+                  _HighlightInfo('skaxodn97@gmail.com'),
                 ]),
                 SizedBox(
                   height: 4,
@@ -120,7 +120,7 @@ class Footer extends StatelessWidget {
                 Wrap(
                   runSpacing: 4,
                   children: [
-                    _GreyInfo('팩스 : 111-222-3333'),
+                    _GreyInfo('팩스 : xxx-xxx-xxxx'),
                     Container(
                       height: 10,
                       child: VerticalDivider(
@@ -131,7 +131,7 @@ class Footer extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         _GreyInfo('이메일 : '),
-                        _HighlightInfo('fastcampus@fast.com'),
+                        _HighlightInfo('skaxodn97@gmail.com'),
                       ],
                     ),
                   ],
@@ -178,7 +178,7 @@ class Footer extends StatelessWidget {
               height: 16,
             ),
             Text(
-              '패캠마켓에서 판매되는 상품 중에는 패캠마켓에 입점한 개별 판매자가 판매하는 마켓플레이스(오픈마켓) 상품이 포함되어 있습니다. 마켓플레이스(오픈마켓) 상품의 경우 컬리는 통신판매중개자로서 통신판매의 당사자가 아닙니다. 패캠마켓은 해당 상품의 주문, 품질, 교환/환불 등 의무와 책임을 부담하지 않습니다.',
+              'flutter를 배우는 남태우가 만든 사이드 프로젝트입니다.',
               style: Theme.of(context)
                   .textTheme
                   .labelSmall
