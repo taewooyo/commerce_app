@@ -12,6 +12,7 @@ class GetMenusUsecase extends RemoteUsecase<DisplayRepository> {
   @override
   Future call(DisplayRepository repository) async {
     final result = await repository.getMenusByMallType(mallType: mallType);
+
     return result.status == "SUCCESS"
         ? Result.success(result.data ?? [])
         : Result.failure(
