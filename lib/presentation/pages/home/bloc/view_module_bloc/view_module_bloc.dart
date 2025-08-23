@@ -33,14 +33,28 @@ class ViewModuleBloc extends Bloc<ViewModuleEvent, ViewModuleState> {
 
   ViewModuleBloc(this._displayUsecase) : super(ViewModuleState()) {
     on<ViewModuleInitialized>(_onViewModuleInitialized);
-    on<ViewModuleFetched>(_onViewModuleFetched,
-      transformer: _throttleDroppable(Duration(milliseconds: 400)),);
+    on<ViewModuleFetched>(
+      _onViewModuleFetched,
+      transformer: _throttleDroppable(Duration(milliseconds: 400)),
+    );
   }
 
-  Future<void> _onViewModuleInitialized(ViewModuleInitialized event,
-      Emitter<ViewModuleState> emit,) async {
+  Future<void> _onViewModuleInitialized(
+    ViewModuleInitialized event,
+    Emitter<ViewModuleState> emit,
+  ) async {
     try {
       final tabId = event.tabId;
+      if (event.isRefresh) {
+        emit(
+          state.copyWith(
+            status: Status.initial,
+            currentPage: 1,
+            isEndOfPage: false,
+            viewModules: [],
+          ),
+        );
+      }
 
       emit(state.copyWith(status: Status.loading));
       await Future.delayed(Duration(seconds: 1));
@@ -75,8 +89,10 @@ class ViewModuleBloc extends Bloc<ViewModuleEvent, ViewModuleState> {
     }
   }
 
-  Future<void> _onViewModuleFetched(ViewModuleFetched event,
-      Emitter<ViewModuleState> emit,) async {
+  Future<void> _onViewModuleFetched(
+    ViewModuleFetched event,
+    Emitter<ViewModuleState> emit,
+  ) async {
     //끝 페이지인 경우 리턴
     if (state.isEndOfPage) return;
     final nextPage = state.currentPage + 1;
@@ -103,7 +119,7 @@ class ViewModuleBloc extends Bloc<ViewModuleEvent, ViewModuleState> {
           viewModules.addAll(
             List.generate(
               data.length,
-                  (index) => viewModuleFactory.textToWidget(data[index]),
+              (index) => viewModuleFactory.textToWidget(data[index]),
             ),
           );
 
